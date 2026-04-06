@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced MCQ Exam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 700px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; }
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; width: 100%; max-width: 250px; }
+        .btn:hover { transform: scale(1.02); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-gray:hover { background: #718093; }
+        .btn-warning { background: linear-gradient(45deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(230,126,34,0.3); font-family: 'Cairo', sans-serif; font-size: 1.1rem; max-width: 100%;}
+        
+        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; margin-top: 20px; }
+        .nav-buttons .btn { margin-top: 0; max-width: 48%; }
+        
+        .question-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; gap: 15px;}
+        .question-box { font-size: 1.1rem; font-weight: 600; text-align: left; color: var(--secondary); line-height: 1.5; margin: 0; flex-grow: 1; }
+        
+        .badge { display: inline-block; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: white; white-space: nowrap;}
+        .badge-easy { background-color: #2ecc71; }
+        .badge-medium { background-color: #f1c40f; color: #333; }
+        .badge-hard { background-color: #e74c3c; }
+        
+        .difficulty-selector { width: 100%; max-width: 250px; padding: 10px; margin: 15px auto; border-radius: 8px; border: 2px solid var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--secondary); outline: none; cursor: pointer; background: #f8f9fa; }
+        
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: var(--white); border: 2px solid #e0e0e0; padding: 15px; border-radius: 12px; cursor: pointer; text-align: left; transition: 0.3s; font-weight: 500; color: #555; position: relative; }
+        .option-btn:hover:not(.disabled) { background: #f9f9f9; border-color: var(--primary); }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.9; }
+        
+        .explanation-box { display: none; background: #e8f4f8; border-right: 5px solid var(--primary); padding: 15px; margin-top: 20px; text-align: right; direction: rtl; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; line-height: 1.6; }
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+
+        #retry-container { background: #fff3e0; border: 1px solid #ffe0b2; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        #retry-container p { font-family: 'Cairo', sans-serif; color: #d35400; margin: 0 0 10px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 25px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90"></div>
+        <h3 id="quiz-title-display" style="color:var(--accent);">Medical Exam</h3>
+        <p>30 MCQs | Clinical Cases Included</p>
+        
+        <select id="difficulty-filter" class="difficulty-selector">
+            <option value="all">🌐 All Questions (Mix)</option>
+            <option value="easy">🟢 Easy Only</option>
+            <option value="medium">🟡 Medium Only</option>
+            <option value="hard">🔴 Hard (Clinical Scenarios)</option>
+        </select>
+
+        <button class="btn" onclick="startQuiz()">Start Challenge</button>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        <div id="timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <div class="question-header">
+            <div class="question-box" id="question-text"></div>
+            <span id="difficulty-badge" class="badge"></span>
+        </div>
+        
+        <div class="options" id="options-container"></div>
+        
+        <div id="explanation" class="explanation-box">
+            <strong>💡 دكتور السيد بيوضحلك:</strong><br>
+            <span id="explanation-text"></span>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-gray" style="display:none;" onclick="prevQuestion()">⬅️ Previous</button>
+            <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <div style="font-size:3rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:5px 20px; border-radius:20px; font-weight:700; margin-bottom:20px;" id="rank-text">Student</div>
+        
+        <div id="retry-container" style="display: none;">
+            <p>عندك بعض الأخطاء محتاج تراجعها وتتعلم منها يا دكتور!</p>
+            <button id="retry-btn" class="btn btn-warning" onclick="retryMistakes()">أعد محاولة الأسئلة الخاطئة 🔄</button>
+        </div>
+
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result for evaluation.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+    <footer style="margin-top:25px; font-size:0.8rem; color:#aaa;">Prepared by: Dr. El-Sayed El-Badawy</footer>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const quizTitle = "Respiratory Tract Disorders Exam"; 
+
+    const mcqQuestions = [
+        // --- Pneumonia Questions ---
+        {
+            question: "What is the primary definition of Pneumonia?",
+            options: [
+                "Inflammation of the lung parenchyma",
+                "Chronic obstruction of the bronchi",
+                "Accumulation of fluid in the pleural space",
+                "Hyperresponsiveness of the airways"
+            ],
+            correct: 0,
+            explanation: "الالتهاب الرئوي (Pneumonia) هو عبارة عن التهاب بيحصل في نسيج الرئة نفسه (lung parenchyma) وممكن يكون سببه كائنات دقيقة مختلفة زي البكتيريا والفيروسات. المرض ده مش مجرد انسداد في المجرى الهوائي، ده التهاب حقيقي جوه النسيج. [Page: 531]",
+            difficulty: "easy"
+        },
+        {
+            question: "A patient develops pneumonia 3 days after being admitted to the hospital. Which classification does this fall under?",
+            options: [
+                "Community-acquired pneumonia (CAP)",
+                "Hospital-acquired pneumonia (HAP)",
+                "Health care-associated pneumonia (HCAP)",
+                "Ventilator-associated pneumonia (VAP)"
+            ],
+            correct: 1,
+            explanation: "الالتهاب الرئوي المكتسب من المستشفى (HAP) بيحصل بعد 48 ساعة أو أكتر من دخول المريض المستشفى، ومكانش في فترة حضانة المرض وقت الدخول. ده مختلف تماماً عن الـ CAP اللي المريض بيجيبه من بره. [Page: 531]",
+            difficulty: "medium"
+        },
+        {
+            question: "A 72-year-old bedridden patient is placed on a supine position constantly and cannot protect their airway. What is the most important preventive nursing measure for pneumonia?",
+            options: [
+                "Administering broad-spectrum antibiotics daily",
+                "Elevating the head of the bed at least 30 degrees",
+                "Placing the patient on NPO status permanently",
+                "Encouraging strict fluid restriction"
+            ],
+            correct: 1,
+            explanation: "المرضى اللي مش قادرين يحموا المجرى الهوائي بتاعهم بيكونوا عرضة جداً لشفط الإفرازات. أهم إجراء تمريضي وقائي هو إننا نرفع رأس السرير (Elevate head of bed) على الأقل 30 درجة عشان نمنع الـ Aspiration pneumonia. [Page: 535]",
+            difficulty: "hard"
+        },
+        {
+            question: "Which pattern of pneumonia is more common and distributed in a patchy fashion originating in localized areas within the bronchi?",
+            options: [
+                "Lobar pneumonia",
+                "Bronchopneumonia",
+                "Interstitial pneumonia",
+                "Atypical pneumonia"
+            ],
+            correct: 1,
+            explanation: "الـ Bronchopneumonia هي النوع الأكثر شيوعاً، وبتكون متوزعة بشكل متقطع (patchy fashion) وبتبدأ في منطقة أو أكتر في الشعب الهوائية وتمتد لنسيج الرئة اللي حواليها، على عكس الـ Lobar اللي بياخد فص كامل. [Page: 534]",
+            difficulty: "easy"
+        },
+        {
+            question: "What is the most common form of aspiration pneumonia?",
+            options: [
+                "Viral infection from airborne droplets",
+                "Bacterial infection from aspiration of bacteria normally residing in the upper airways",
+                "Fungal infection from environmental exposure",
+                "Chemical pneumonitis from inhaling irritating gases"
+            ],
+            correct: 1,
+            explanation: "أشهر وأكتر نوع بيحصل في الـ Aspiration pneumonia هو العدوى البكتيرية اللي بتيجي بسبب شفط المريض للبكتيريا اللي بطبيعتها عايشة (normally reside) في الممرات الهوائية العلوية بتاعته. [Page: 534]",
+            difficulty: "medium"
+        },
+        {
+            question: "An 80-year-old patient presents with general deterioration, weakness, confusion, tachycardia, and tachypnea, but lacks a fever or cough. What should the physician suspect?",
+            options: [
+                "Normal aging process",
+                "Acute myocardial infarction",
+                "Pneumonia",
+                "Asthma exacerbation"
+            ],
+            correct: 2,
+            explanation: "خد بالك كويس.. في كبار السن، الأعراض الكلاسيكية للالتهاب الرئوي زي الكحة والسخونية ممكن متظهرش خالص! المريض ممكن يجي بس بتدهور عام، ارتباك (confusion)، وزيادة في ضربات القلب ومعدل التنفس. [Page: 540]",
+            difficulty: "hard"
+        },
+        {
+            question: "Which vital sign variation is commonly associated with viral, mycoplasma, or Legionella pneumonia infections?",
+            options: [
+                "Severe tachycardia",
+                "Bradycardia",
+                "Malignant hypertension",
+                "Hypothermia"
+            ],
+            correct: 1,
+            explanation: "المرضى اللي عندهم التهاب رئوي فيروسي أو بسبب المايكوبلازما أو الليجيونيلا غالباً بيظهر عليهم بطء في ضربات القلب (Bradycardia) كعلامة سريرية مميزة جداً تفرقها عن أنواع تانية. [Page: 535]",
+            difficulty: "medium"
+        },
+        {
+            question: "Which diagnostic test is crucial to determine the appropriate antibiotic therapy for a patient with bacterial pneumonia?",
+            options: [
+                "Chest x-ray",
+                "Sputum examination for culture and sensitivity",
+                "Arterial blood gas (ABG)",
+                "Bronchoscopy"
+            ],
+            correct: 1,
+            explanation: "عشان نحدد المضاد الحيوي المناسب من غير تخمين، لازم نعتمد على نتيجة مزرعة وحساسية للبلغم (culture and sensitivity) عشان نعرف نوع البكتيريا المسببة ونضربها في مقتل. [Page: 536]",
+            difficulty: "easy"
+        },
+        {
+            question: "A patient admitted with pneumonia is unable to expectorate thick secretions. What nursing intervention is highly recommended to improve airway patency?",
+            options: [
+                "Strict fluid restriction to prevent pulmonary edema",
+                "Hydration with 2 to 3 liters per day and oxygen with humidification",
+                "Administration of high-dose sedatives",
+                "Maintaining the patient in a flat supine position"
+            ],
+            correct: 1,
+            explanation: "عشان ننظف الممرات الهوائية والبلغم يخرج، لازم نرطب المريض كويس بـ 2 لـ 3 لتر سوائل يومياً، وندي أكسجين مرطب (humidification) عشان يدوب الإفرازات السميكة دي ويسهل خروجها بالكحة. [Page: 543]",
+            difficulty: "hard"
+        },
+        {
+            question: "Which of the following is a potential fatal complication in a patient with pneumonia who received delayed treatment or has severe COVID-19?",
+            options: [
+                "Sepsis and septic shock",
+                "Spontaneous pneumothorax",
+                "Pulmonary fibrosis only",
+                "Myasthenia gravis"
+            ],
+            correct: 0,
+            explanation: "من أخطر المضاعفات اللي ممكن تحصل لو العلاج اتأخر أو الحالة كانت شديدة جداً هي حدوث تسمم في الدم وصدمة إنتانية (Sepsis and septic shock) ودي بتحتاج تدخل سريع جداً في الرعاية. [Page: 542]",
+            difficulty: "medium"
+        },
+
+        // --- Tuberculosis Questions ---
+        {
+            question: "What is the specific causative microorganism for Pulmonary Tuberculosis?",
+            options: [
+                "Staphylococcus aureus",
+                "Mycobacterium tuberculosis bacillus",
+                "Streptococcus pneumoniae",
+                "Hemophilus influenzae"
+            ],
+            correct: 1,
+            explanation: "مرض الدرن (السل الرئوي) بيحصل بسبب بكتيريا محددة اسمها (Mycobacterium tuberculosis bacillus). [Page: 546]",
+            difficulty: "easy"
+        },
+        {
+            question: "How is Mycobacterium tuberculosis primarily transmitted from person to person?",
+            options: [
+                "Direct contact with infected skin",
+                "Ingestion of contaminated food",
+                "Airborne transmission through droplet nuclei",
+                "Blood transfusions"
+            ],
+            correct: 2,
+            explanation: "الدرن بينتقل عن طريق الهواء (Airborne transmission) من خلال رذاذ دقيق جداً بيخرج لما المريض يتكلم أو يكح، ويفضل متعلق في الهواء وأي حد سليم يستنشقه يتعدي. [Page: 546]",
+            difficulty: "medium"
+        },
+        {
+            question: "A 35-year-old immunocompromised patient presents with a history of low-grade fever, night sweats, fatigue, weight loss, and a chronic cough that recently produced blood (hemoptysis). What is the diagnosis?",
+            options: [
+                "Acute Asthma Exacerbation",
+                "Pulmonary Tuberculosis",
+                "Atypical Viral Pneumonia",
+                "Allergic Rhinitis"
+            ],
+            correct: 1,
+            explanation: "الأعراض دي (حمى خفيفة، عرق ليلي، إرهاق، فقدان وزن، وكحة بدم) هي الأعراض الكلاسيكية للدرن الرئوي (Pulmonary TB)، خصوصاً إنها مستمرة لأسابيع والمريض مناعته ضعيفة. [Page: 548]",
+            difficulty: "hard"
+        },
+        {
+            question: "Following exposure and inhalation of TB bacilli, how long does the initial infection usually take to occur?",
+            options: [
+                "2 to 4 days",
+                "2 to 10 weeks",
+                "6 to 12 months",
+                "1 to 2 years"
+            ],
+            correct: 1,
+            explanation: "العدوى الأولية لمرض الدرن بتاخد فترة حضانة من 2 لـ 10 أسابيع بعد التعرض المباشر واستنشاق البكتيريا. [Page: 546]",
+            difficulty: "medium"
+        },
+        {
+            question: "In the pathophysiology of TB, what is the fibrous tissue mass formed by granulomas surrounding live and dead bacilli called?",
+            options: [
+                "Alveolar cyst",
+                "Ghon tubercle",
+                "Pulmonary bullae",
+                "Pleural plaque"
+            ],
+            correct: 1,
+            explanation: "الجهاز المناعي بيحاول يسيطر على البكتيريا، فالخلايا البلعمية بتعمل كتلة ليفية حوالين البكتيريا الحية والميتة عشان تعزلها، الكتلة دي بنسميها (Ghon tubercle). [Page: 546]",
+            difficulty: "easy"
+        },
+        {
+            question: "A nurse is assigned to perform sputum induction procedures and bronchoscopy on immunocompromised patients. According to TB risk factors, what makes this nurse susceptible to TB?",
+            options: [
+                "She works in substandard housing",
+                "She has preexisting medical conditions",
+                "She is a health care worker performing high-risk activities",
+                "She lacks adequate health insurance"
+            ],
+            correct: 2,
+            explanation: "الممرضة دي بتعمل إجراءات بتنشر الرذاذ بشكل كبير زي تحفيز البلغم والمنظار (high-risk activities)، وده بيخليها كعاملة في الرعاية الصحية عرضة جداً للإصابة بالدرن. [Page: 547]",
+            difficulty: "hard"
+        },
+        {
+            question: "What is the typical duration for the medical management and treatment of Tuberculosis?",
+            options: [
+                "1 to 2 weeks",
+                "4 to 8 weeks",
+                "6 to 12 months",
+                "2 to 5 years"
+            ],
+            correct: 2,
+            explanation: "علاج الدرن محتاج طول بال، مش بياخد أيام زي الالتهاب الرئوي العادي، ده بيحتاج كورس علاج مستمر من 6 لـ 12 شهر عشان نضمن القضاء التام على البكتيريا. [Page: 549]",
+            difficulty: "medium"
+        },
+        {
+            question: "A patient is starting the initial phase of treatment for active TB. Which combination of four medications is standard to initiate therapy?",
+            options: [
+                "Penicillin, Erythromycin, Tetracycline, Gentamicin",
+                "Isoniazid, Rifampin, Pyrazinamide, Ethambutol",
+                "Albuterol, Ipratropium, Corticosteroids, Theophylline",
+                "Acyclovir, Oseltamivir, Ribavirin, Zidovudine"
+            ],
+            correct: 1,
+            explanation: "في بداية علاج الدرن لازم نضرب بقوة بـ 4 أدوية مع بعض وهم: أيزونيازيد (Isoniazid)، ريفامبين (Rifampin)، بيرازيناميد (Pyrazinamide)، وإيثامبوتول (Ethambutol). [Page: 549]",
+            difficulty: "hard"
+        },
+        {
+            question: "What is the primary concern during the medical management of Tuberculosis that necessitates the use of multiple medications?",
+            options: [
+                "Cost of medications",
+                "Drug resistance",
+                "Immediate allergic reactions",
+                "Inability to swallow pills"
+            ],
+            correct: 1,
+            explanation: "أكبر رعب في علاج الدرن هو إن البكتيريا تطور مقاومة للأدوية (Drug resistance)، وعشان كده بنستخدم أكتر من دواء مع بعض وبنأكد على المريض ميبطلش العلاج أبداً من نفسه. [Page: 549]",
+            difficulty: "medium"
+        },
+        {
+            question: "Which of the following diagnostic methods is commonly used as a skin test to check for TB exposure?",
+            options: [
+                "Sputum culture",
+                "Chest x-ray",
+                "Mantoux method",
+                "Bronchoscopy"
+            ],
+            correct: 2,
+            explanation: "اختبار الجلد للدرن (Mantoux method) هو فحص مبدئي سريع بنعمله عشان نعرف إذا كان الشخص اتعرض لبكتيريا الدرن وحصل استجابة مناعية ولا لأ. [Page: 548]",
+            difficulty: "easy"
+        },
+
+        // --- Asthma Questions ---
+        {
+            question: "Asthma is characterized as a chronic inflammatory disease of the airways that causes which of the following?",
+            options: [
+                "Irreversible alveolar destruction",
+                "Hyperresponsiveness, mucosal edema, and mucus production",
+                "Calcification of the bronchial tree",
+                "Permanent dilation of the bronchi"
+            ],
+            correct: 1,
+            explanation: "الربو (Asthma) مرض التهابي مزمن بيعمل 3 حاجات أساسية في الممرات الهوائية: استجابة مفرطة للمؤثرات، تورم في الأغشية، وزيادة في إفراز المخاط. [Page: 632]",
+            difficulty: "easy"
+        },
+        {
+            question: "What is considered the strongest predisposing factor for developing asthma?",
+            options: [
+                "Bacterial pneumonia",
+                "Allergy",
+                "Hypertension",
+                "Diabetes mellitus"
+            ],
+            correct: 1,
+            explanation: "الحساسية (Allergy) هي أقوى عامل مهيئ للإصابة بالربو، لأنها بتخلي الممرات الهوائية تتفاعل بشدة وتلتهب مع أي مؤثر خارجي. [Page: 632]",
+            difficulty: "medium"
+        },
+        {
+            question: "A 14-year-old boy experiences severe wheezing, cough, and chest tightness immediately after running outside on a cold day. What triggered this?",
+            options: [
+                "Food allergy",
+                "Exercise and weather changes (cold air)",
+                "Gastroesophageal reflux",
+                "Bacterial respiratory infection"
+            ],
+            correct: 1,
+            explanation: "الطفل ده اتعرض لمجهود بدني (Exercise) وهواء بارد في نفس الوقت، ودول من أشهر المحفزات (triggers) اللي بتعمل انقباض في الشعب الهوائية وتدخل المريض في نوبة ربو. [Page: 633]",
+            difficulty: "hard"
+        },
+        {
+            question: "What are the three most common clinical symptoms of asthma?",
+            options: [
+                "Fever, chills, night sweats",
+                "Cough, dyspnea, wheezing",
+                "Hemoptysis, weight loss, fatigue",
+                "Bradycardia, hypotension, confusion"
+            ],
+            correct: 1,
+            explanation: "الثلاثية الكلاسيكية لأعراض الربو هي: الكحة (Cough)، صعوبة ونهجان في التنفس (Dyspnea)، وتزييق مسموع في الصدر (Wheezing). [Page: 633]",
+            difficulty: "easy"
+        },
+        {
+            question: "During an acute asthma attack, what does an arterial blood gas (ABG) analysis typically reveal initially?",
+            options: [
+                "Hypercapnia and respiratory acidosis",
+                "Normal oxygen and carbon dioxide levels",
+                "Hypoxemia, hypocapnia, and respiratory alkalosis",
+                "Severe metabolic acidosis"
+            ],
+            correct: 2,
+            explanation: "في بداية نوبة الربو، المريض بينهج ويتنفس بسرعة جداً عشان يعوض نقص الأكسجين (Hypoxemia)، فبيطرد ثاني أكسيد الكربون كتير (Hypocapnia) وده بيعمل قلوية تنفسية (respiratory alkalosis). [Page: 633]",
+            difficulty: "medium"
+        },
+        {
+            question: "A patient arrives at the emergency department with severe wheezing. Which medication should the nurse expect to administer IMMEDIATELY for quick relief?",
+            options: [
+                "Inhaled Corticosteroids",
+                "Long-acting beta-2 adrenergic agonists",
+                "Leukotriene modifiers",
+                "Short-acting beta-2 adrenergic agonists (e.g., albuterol)"
+            ],
+            correct: 3,
+            explanation: "في الطوارئ والأزمات الحادة، بنحتاج نوسع الشعب فوراً، فبنستخدم الأدوية سريعة المفعول زي (albuterol) اللي بترخي العضلات الملساء للمجرى الهوائي في لحظات. [Page: 634-638]",
+            difficulty: "hard"
+        },
+        {
+            question: "Which class of long-acting medications is considered the most potent and effective anti-inflammatory for maintaining control of persistent asthma?",
+            options: [
+                "Anticholinergics",
+                "Beta-2 adrenergic agonists",
+                "Corticosteroids",
+                "Antihistamines"
+            ],
+            correct: 2,
+            explanation: "الكورتيزون (Corticosteroids) هو أقوى سلاح مضاد للالتهاب بنستخدمه عشان نسيطر على الربو على المدى الطويل ونمنع النوبات إنها تحصل من الأساس. [Page: 634-638]",
+            difficulty: "medium"
+        },
+        {
+            question: "Which diagnostic test is routinely used to evaluate lung function in a patient with asthma?",
+            options: [
+                "Electrocardiogram (ECG)",
+                "Spirometry",
+                "Blood culture",
+                "Sputum cytology"
+            ],
+            correct: 1,
+            explanation: "جهاز قياس التنفس (Spirometry) هو الفحص الأساسي اللي بنقيم بيه كفاءة الرئة ودرجة الانسداد في مرضى الربو. [Page: 633]",
+            difficulty: "easy"
+        },
+        {
+            question: "When educating a patient on using a peak flow meter, what does a reading in the 'red zone' (less than 60% of personal best) indicate?",
+            options: [
+                "Good control, continue routine medications",
+                "Caution, symptoms are worsening",
+                "Severe airway narrowing, take appropriate prescribed action immediately",
+                "The meter is broken and needs replacement"
+            ],
+            correct: 2,
+            explanation: "المنطقة الحمراء في جهاز الـ (Peak Flow) معناها إن كفاءة التنفس نزلت تحت 60%، وده إنذار بخطر شديد وضيق حاد في الممرات الهوائية ولازم المريض ياخد أدوية الطوارئ فوراً. [Page: 641]",
+            difficulty: "medium"
+        },
+        {
+            question: "A patient asks, 'Can I use my daily long-acting inhaler when I feel a sudden asthma attack coming on?' What is the correct response?",
+            options: [
+                "Yes, take two extra puffs during an attack.",
+                "No, long-acting inhalers are for maintenance control, not for quick relief of acute symptoms.",
+                "Yes, but only if you use it along with a corticosteroid.",
+                "No, you should stop all medications and go to the ER."
+            ],
+            correct: 1,
+            explanation: "غلطة شائعة جداً! البخاخات طويلة المفعول بتستخدم كعلاج وقائي ومستمر (maintenance) ومبتشتغلش بسرعة، فاستخدامها وقت النوبة الحادة مش هيفيد المريض، لازم يعتمد على البخاخ سريع المفعول وقت الأزمة. [Page: 634-638]",
+            difficulty: "hard"
+        }
+    ];
+
+    let userAnswers = [];
+    let questionQueue = [];
+    let currentQueueIndex = 0;
+    let timer;
+    const timePerQuestion = 60; 
+
+    document.getElementById('quiz-title-display').innerText = quizTitle;
+
+    function startQuiz() {
+        if(mcqQuestions.length === 0) {
+            alert("No questions found! Please add questions to the array.");
+            return;
+        }
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').value;
+        questionQueue = [];
+        
+        mcqQuestions.forEach((q, index) => {
+            if (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) {
+                questionQueue.push(index);
+            }
+        });
+
+        if(questionQueue.length === 0) {
+            alert("No questions available for the selected difficulty level.");
+            return;
+        }
+
+        userAnswers = new Array(mcqQuestions.length).fill(null);
+        currentQueueIndex = 0;
+        
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        
+        document.getElementById('question-text').innerText = "Q" + (currentQueueIndex + 1) + ". " + currentQuestion.question;
+        
+        const badge = document.getElementById('difficulty-badge');
+        badge.innerText = currentQuestion.difficulty || "unrated";
+        badge.className = "badge"; 
+        if(currentQuestion.difficulty === 'easy') badge.classList.add('badge-easy');
+        else if(currentQuestion.difficulty === 'medium') badge.classList.add('badge-medium');
+        else if(currentQuestion.difficulty === 'hard') badge.classList.add('badge-hard');
+        
+        const progressPercent = ((currentQueueIndex) / questionQueue.length) * 100;
+        document.getElementById('progress').style.width = progressPercent + "%";
+
+        document.getElementById('prev-btn').style.display = currentQueueIndex > 0 ? 'block' : 'none';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.onclick = () => selectAnswer(index, button);
+            container.appendChild(button);
+        });
+
+        if (userAnswers[realIndex] !== null) {
+            document.getElementById('timer').innerText = '⏳ Saved Answer';
+            restoreAnswerState();
+        } else {
+            startTimer();
+        }
+    }
+
+    function resetState() {
+        clearInterval(timer);
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+        document.getElementById('timer').innerText = '';
+    }
+
+    function startTimer() {
+        let timeLeft = timePerQuestion;
+        document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                let realIndex = questionQueue[currentQueueIndex];
+                userAnswers[realIndex] = -1; 
+                playSound('wrong');
+                restoreAnswerState();
+            }
+        }, 1000);
+    }
+
+    function selectAnswer(selectedIndex, btn) {
+        clearInterval(timer);
+        let realIndex = questionQueue[currentQueueIndex];
+        userAnswers[realIndex] = selectedIndex;
+        
+        const currentQuestion = mcqQuestions[realIndex];
+        if (selectedIndex === currentQuestion.correct) {
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+
+        restoreAnswerState();
+    }
+
+    function restoreAnswerState() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        const correctIndex = currentQuestion.correct;
+        const answeredIndex = userAnswers[realIndex];
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        if (answeredIndex !== -1 && answeredIndex !== null) {
+            if (answeredIndex === correctIndex) {
+                allButtons[answeredIndex].classList.add('correct');
+            } else {
+                allButtons[answeredIndex].classList.add('wrong');
+                allButtons[correctIndex].classList.add('correct');
+            }
+        } else if (answeredIndex === -1) {
+            allButtons[correctIndex].classList.add('correct');
+        }
+
+        disableOptions();
+        showExplanation();
+        
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = (currentQueueIndex === questionQueue.length - 1) ? "Finish Exam 🏁" : "Next Question ➡️";
+    }
+
+    function disableOptions() {
+        const allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(button => button.classList.add('disabled'));
+    }
+
+    function showExplanation() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        document.getElementById('explanation-text').innerText = currentQuestion.explanation;
+        document.getElementById('explanation').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentQueueIndex < questionQueue.length - 1) {
+            currentQueueIndex++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQueueIndex > 0) {
+            currentQueueIndex--;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let finalScore = 0;
+        let wrongIndices = [];
+        
+        questionQueue.forEach((realIndex) => {
+            if (userAnswers[realIndex] === mcqQuestions[realIndex].correct) {
+                finalScore++;
+            } else {
+                wrongIndices.push(realIndex);
+            }
+        });
+
+        const percentage = Math.round((finalScore / questionQueue.length) * 100);
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').options[document.getElementById('difficulty-filter').selectedIndex].text;
+        
+        const message = `Hello Dr. El-Sayed, I completed the exam: [${quizTitle}]\nMode: ${selectedDifficulty}\nScore: ${percentage}% (${finalScore}/${questionQueue.length})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ELBADAWI010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+
+        const retryContainer = document.getElementById('retry-container');
+        if (wrongIndices.length > 0) {
+            retryContainer.style.display = 'block';
+            document.getElementById('retry-btn').innerText = `أعد محاولة الأسئلة الخاطئة (${wrongIndices.length}) 🔄`;
+            window.currentWrongIndices = wrongIndices;
+        } else {
+            retryContainer.style.display = 'none';
+        }
+    }
+
+    function retryMistakes() {
+        questionQueue = window.currentWrongIndices;
+        currentQueueIndex = 0;
+        
+        questionQueue.forEach(idx => userAnswers[idx] = null);
+        
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+</script>
+</body>
+</html>
